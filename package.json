@@ -1,11 +1,11 @@
 {
   "name": "@local/dsh-plugin-session-http-log",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Records the raw HTTP requests and responses a session makes, and shows them in the right Sidebar.",
   "engines": {
-    "dsh": "^0.2.2-rc.1"
+    "dsh": "^0.2.2-rc.1 || ^0.3.0-alpha.1"
   },
   "exports": {
     ".": "./index.js",

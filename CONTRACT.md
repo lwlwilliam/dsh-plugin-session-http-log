@@ -21,7 +21,7 @@
 
 ## 已确认的 Harness 事实（无需重新调查）
 
-- DSH 版本 `0.2.2-rc.1`，安装目录 `<dsh 安装目录>`，profile `web`
+- DSH 版本 `0.3.0-alpha.1`（兼容基线仍包含 `0.2.2-rc.1`），安装目录 `<dsh 安装目录>`，profile `web`
   （`$DSH_PROFILE_DIR=$DSH_HOME/profiles/web`），Web GUI `http://127.0.0.1:3080`。
 - Host：Agent 驱动链使用 AsyncLocalStorage 记录 initiator；在模型/工具执行期间
   `ctx.get('agents').currentInitiator()` 返回 `{ id: <SessionId> }`。这是 Host `fetch`
@@ -206,7 +206,7 @@ openDirectoryCommand: ''            // '' = 平台默认（open / explorer.exe /
      因版本而异，失败时回退打开目录。路由只接受通过会话 id 校验的文件名，绝不打开任意位置；
      失败返回 500 `{ error }`。
    - `GET /api/dsh-plugin-session-http-log/har?sessionId=…` → HAR 1.2 对象
-     `{ log: { version: '1.2', creator: { name: 'dsh-plugin-session-http-log', version: '0.1.0' },
+     `{ log: { version: '1.2', creator: { name: 'dsh-plugin-session-http-log', version: '0.1.1' },
      entries: [ … ] } }`；`content-type: application/json`，`content-disposition:
      attachment; filename="dsh-plugin-session-http-log.har"`。HAR entry：`startedDateTime` ISO、
      `time` = 总毫秒、`request` { method, url, httpVersion: 'HTTP/1.1', headers: [{name,value}],

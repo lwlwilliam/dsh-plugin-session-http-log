@@ -87,10 +87,10 @@ dsh-plugin-session-http-log-<version>-<短SHA>.tgz.sha256
 
 ```bash
 dsh plugin --profile web add \
-  https://github.com/<owner>/<repo>/releases/download/build-<短SHA>/dsh-plugin-session-http-log-0.1.0-<短SHA>.tgz
+  https://github.com/<owner>/<repo>/releases/download/build-<短SHA>/dsh-plugin-session-http-log-0.1.1-<短SHA>.tgz
 ```
 
-安装前可核对：`sha256sum -c dsh-plugin-session-http-log-0.1.0-<短SHA>.tgz.sha256`。
+安装前可核对：`sha256sum -c dsh-plugin-session-http-log-0.1.1-<短SHA>.tgz.sha256`。
 
 **方式 B：GitHub 仓库地址**
 
@@ -301,13 +301,15 @@ rm -rf <本包目录>                                         # 如不再需要�
 插件在 `package.json` 中声明了运行版本要求：
 
 ```json
-"engines": { "dsh": "^0.2.2-rc.1" }
+"engines": { "dsh": "^0.2.2-rc.1 || ^0.3.0-alpha.1" }
 ```
 
-即兼容 `>=0.2.2-rc.1 <0.3.0`。DSH 在启动和每次 profile 重新组合时会校验该范围：不满足时
-**不会静默加载**，而是跳过该 bundle 并报告不满足的版本要求，避免接口变化后插件以损坏状态运行。
-未来若升级到新的预发布版本（例如 `0.2.3-rc.1`）而被拒绝，更新该范围，或在
-Plugin Manager 中为“包名@版本 + 运行时版本”这一精确组合授予版本豁免后重试。
+这里显式列出两个预发布系列，是因为 semver 默认不会让普通范围匹配另一个预发布三元组：
+`^0.2.2-rc.1` 覆盖 0.2.x，`^0.3.0-alpha.1` 覆盖 0.3.x（含当前验证的
+`0.3.0-alpha.1`），两者同时保留以兼容旧 DSH。DSH 在启动和每次 profile 重新组合时会校验
+该范围：不满足时**不会静默加载**，而是跳过该 bundle 并报告不满足的版本要求，避免接口变化
+后插件以损坏状态运行。升级到 0.4 或新的预发布系列后，需要先验证 Host/Client 接口，再扩展
+该范围，或在 Plugin Manager 中为“包名@版本 + 运行时版本”这一精确组合授予版本豁免后重试。
 
 ## 文件
 

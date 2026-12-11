@@ -72,7 +72,7 @@ const HAR_RESPONSE_HEADERS = Object.freeze({
   'content-disposition': 'attachment; filename="dsh-plugin-session-http-log.har"',
 })
 
-const HAR_CREATOR = Object.freeze({ name: 'dsh-plugin-session-http-log', version: '0.1.0' })
+const HAR_CREATOR = Object.freeze({ name: 'dsh-plugin-session-http-log', version: '0.1.1' })
 
 /** 浏览器接受的会话 id；同时保证文件名可预测。 */
 const SESSION_ID_PATTERN = /^[A-Za-z0-9._-]{1,200}$/
